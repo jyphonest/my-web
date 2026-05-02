@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>给张黛蒽的信</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: linear-gradient(135deg, #ffe6ef, #fff7fb, #ffe9f1);
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 360px;
+      height: 240px;
+      animation: floatEnvelope 2.5s ease-in-out infinite;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .envelope-wrapper.hide {
+      opacity: 0;
+      transform: scale(0.75) translateY(80px);
+      pointer-events: none;
+    }
+
+    .envelope {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 8px;
+      background: #ffb6c9;
+      box-shadow: 0 18px 40px rgba(214, 82, 120, 0.28);
+      overflow: hidden;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      z-index: 2;
+    }
+
+    .envelope::before {
+      left: 0;
+      border-width: 120px 180px 0 0;
+      border-color: #ffc8d7 transparent transparent transparent;
+    }
+
+    .envelope::after {
+      right: 0;
+      border-width: 120px 0 0 180px;
+      border-color: #ff9fba transparent transparent transparent;
+    }
+
+    .front-flap {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 180px solid transparent;
+      border-right: 180px solid transparent;
+      border-bottom: 135px solid #ff8faf;
+      z-index: 3;
+    }
+
+    .top-flap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      border-left: 180px solid transparent;
+      border-right: 180px solid transparent;
+      border-top: 135px solid #ff7fa3;
+      transform-origin: top center;
+      z-index: 5;
+      transition: transform 1s ease;
+    }
+
+    .envelope-wrapper.open .top-flap {
+      transform: rotateX(180deg);
+    }
+
+    .to-text {
+      position: absolute;
+      top: 78px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(175, 55, 92, 0.45);
+      z-index: 8;
+      transition: opacity 0.5s ease;
+    }
+
+    .envelope-wrapper.open .to-text {
+      opacity: 0;
+    }
+
+    .open-btn {
+      position: absolute;
+      left: 50%;
+      bottom: -72px;
+      transform: translateX(-50%);
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff6f9f, #ff97b7);
+      box-shadow: 0 10px 24px rgba(255, 111, 159, 0.36);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+      z-index: 20;
+    }
+
+    .open-btn:hover {
+      transform: translateX(-50%) translateY(-3px);
+      box-shadow: 0 14px 30px rgba(255, 111, 159, 0.45);
+    }
+
+    .envelope-wrapper.open .open-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .letter-paper {
+      position: absolute;
+      width: min(520px, 86vw);
+      min-height: 360px;
+      padding: 42px 38px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 24px 60px rgba(214, 82, 120, 0.22);
+      opacity: 0;
+      transform: translateY(80px) scale(0.86);
+      pointer-events: none;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .letter-paper.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed rgba(255, 143, 175, 0.45);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .letter-title {
+      text-align: center;
+      color: #e85f91;
+      font-size: 28px;
+      margin-bottom: 26px;
+    }
+
+    .letter-content {
+      color: #6b3f4c;
+      font-size: 18px;
+      line-height: 2;
+      text-indent: 2em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .signature {
+      margin-top: 28px;
+      text-align: right;
+      color: #e85f91;
+      font-size: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 119, 159, 0.55);
+      font-size: 18px;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .envelope-wrapper {
+        width: 300px;
+        height: 200px;
+      }
+
+      .envelope::before {
+        border-width: 100px 150px 0 0;
+      }
+
+      .envelope::after {
+        border-width: 100px 0 0 150px;
+      }
+
+      .front-flap {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-bottom-width: 112px;
+      }
+
+      .top-flap {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-top-width: 112px;
+      }
+
+      .to-text {
+        top: 65px;
+        font-size: 24px;
+      }
+
+      .letter-paper {
+        padding: 36px 28px;
+      }
+
+      .letter-content {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope">
+        <div class="top-flap"></div>
+        <div class="front-flap"></div>
+        <div class="to-text">To：张黛蒽</div>
+      </div>
+      <button class="open-btn" id="openBtn">点击拆开信封看看</button>
+    </div>
+
+    <div class="letter-paper" id="letterPaper">
+      <h1 class="letter-title">写给张黛蒽的一封信</h1>
+      <p class="letter-content">
+        愿你每天醒来都能遇见一点点温柔，哪怕只是阳光落在窗边，风轻轻吹过耳畔。希望你一直保持热爱，勇敢追逐心里的光。以后的日子里，不必太着急，也不用害怕慢一点，因为认真走过的每一步，都会悄悄变成更好的自己。
+      </p>
+      <div class="signature">—— 来自JYP亲手制作的一封信</div>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const letterPaper = document.getElementById("letterPaper");
+
+    openBtn.addEventListener("click", () => {
+      envelopeWrapper.classList.add("open");
+
+      // 等待信封翻盖动画完成后，让信封淡出
+      setTimeout(() => {
+        envelopeWrapper.classList.add("hide");
+      }, 1100);
+
+      // 信封消失后，展示信纸
+      setTimeout(() => {
+        letterPaper.classList.add("show");
+      }, 1700);
+    });
+
+    // 背景飘落小爱心，增强浪漫氛围
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "♥";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 5 + "s";
+      heart.style.fontSize = 14 + Math.random() * 18 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 9000);
+    }
+
+    setInterval(createHeart, 450);
+  </script>
+</body>
+</html>
